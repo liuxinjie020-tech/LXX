@@ -1,0 +1,6 @@
+interface:
+  display_name: "穿搭分析skill"
+  short_description: "逐套分析穿搭、制作配色与个人IP图，并归档确认后的结果"
+  default_prompt: "使用 $chuan-da-fen-xi-skill 按步骤拆解穿搭，先给我看分析和图片，等我确认后再写入飞书。"
+policy:
+  allow_implicit_invocation: true
