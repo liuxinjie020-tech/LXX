@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import json
 import sqlite3
+import uuid
 from contextlib import contextmanager
 from datetime import datetime, timezone
 from pathlib import Path
@@ -49,9 +50,14 @@ def now_iso() -> str:
 
 class Database:
     def __init__(self, path: str):
-        self.path = path
+        # A plain SQLite :memory: database belongs to one connection. Use a
+        # named shared-cache database so this class can safely open short-lived
+        # connections while preserving its schema and data.
+        self.path = f"file:dailypm-{uuid.uuid4().hex}?mode=memory&cache=shared" if path == ":memory:" else path
+        self._uri = path == ":memory:"
         if path != ":memory:":
             Path(path).expanduser().parent.mkdir(parents=True, exist_ok=True)
+        self._memory_anchor = sqlite3.connect(self.path, uri=True) if self._uri else None
         with self.connect() as conn:
             conn.executescript(SCHEMA)
             conn.execute("CREATE INDEX IF NOT EXISTS sessions_recipient_status_idx ON sessions(recipient_id,status,expires_at)")
@@ -59,7 +65,7 @@ class Database:
 
     @contextmanager
     def connect(self) -> Iterator[sqlite3.Connection]:
-        conn = sqlite3.connect(self.path, timeout=30, isolation_level="IMMEDIATE")
+        conn = sqlite3.connect(self.path, timeout=30, isolation_level="IMMEDIATE", uri=self._uri)
         conn.row_factory = sqlite3.Row
         conn.execute("PRAGMA foreign_keys=ON")
         try:
