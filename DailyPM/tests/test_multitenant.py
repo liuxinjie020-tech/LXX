@@ -6,8 +6,8 @@ from dailypm.ingest import HeuristicExtractor,IngestService
 from dailypm.practice import PracticeService
 
 
-def test_daily_session_scoped_by_recipient():
-    db=Database("/private/tmp/dailypm-multi-test.sqlite3")
+def test_daily_session_scoped_by_recipient(tmp_path):
+    db=Database(str(tmp_path / "dailypm-multi-test.sqlite3"))
     ingest=IngestService(db,HeuristicExtractor())
     imported=ingest.import_text("如何设计内容推荐系统？","event")[0]
     ingest.review(imported["question_id"],"approve")

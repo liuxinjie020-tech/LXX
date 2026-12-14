@@ -14,6 +14,12 @@ def setup_db():
     return Database(":memory:")
 
 
+def test_memory_database_retains_schema_between_connections():
+    db = Database(":memory:")
+    with db.connect() as conn:
+        assert conn.execute("SELECT name FROM sqlite_master WHERE type='table' AND name='questions'").fetchone()
+
+
 def test_settings_validate_timezone_and_time(monkeypatch):
     monkeypatch.setenv("TIMEZONE", "Asia/Shanghai")
     monkeypatch.setenv("DAILY_PUSH_TIME", "09:05")
