@@ -2,7 +2,7 @@
 
 DailyPM is an open-source, self-hosted Feishu bot for collecting interview questions into your own Bitable, practicing one question per day, and recording an AI-assisted review.
 
-**Project status:** early V0.1 implementation. Local domain logic and demo are provided; core domain logic is locally verified; Feishu SDK calls, image/model integration, and Bitable field behavior still require dependency installation and tenant end-to-end validation. Do not treat this repository as already deployed.
+**Project status:** early V0.1 implementation. The synthetic test suite is provided; this computer has Python 3.9 and no project dependencies, so tests and Docker build have not been run here. Feishu SDK calls, image/model integration, and Bitable field behavior still require dependency installation and tenant end-to-end validation. Do not treat this project as deployed.
 
 ## What works in this version
 
@@ -43,7 +43,7 @@ The demo uses synthetic questions and a deterministic fallback score. It makes n
 
 1. Create a **self-built enterprise app** in Feishu Open Platform and enable its bot capability.
 2. Configure the message receive event `im.message.receive_v1` and select long-connection event subscription.
-3. Add only the permissions required by the current flow, including sending messages and receiving private messages. Permission names and review requirements depend on app type and tenant; verify them in the console.
+3. Add only the permissions required by the current flow. The current Feishu FAQ names `im:message.p2p_msg:readonly` for private-message events. For app bot sends, the API lists `im:message:send_as_bot` or broader `im:message`. Image resource download may require an additional read scope. Check the current console descriptions and tenant review requirements before enabling permissions.
 4. Install/publish the app for your account according to the tenant's app policy.
 5. Set `FEISHU_APP_ID`, `FEISHU_APP_SECRET`, and your own `FEISHU_ALLOWED_OPEN_IDS` in `.env`. Empty allowlist authorizes nobody.
 6. Start `dailypm run` and verify private text/image messages and scheduling using synthetic content.
@@ -88,7 +88,7 @@ pip install -e '.[test]'
 pytest
 ```
 
-See [PRD.md](PRD.md) for requirements and [AGENTS.md](AGENTS.md) for implementation rules. Real tenant validation must be distinguished from fake/local tests. No production deployment or GitHub publication is performed by this project setup.
+See [PRD.md](PRD.md) for requirements and [AGENTS.md](AGENTS.md) for implementation rules. Real tenant validation must be distinguished from fake/local tests. No production deployment has been performed.
 
 ## License
 
