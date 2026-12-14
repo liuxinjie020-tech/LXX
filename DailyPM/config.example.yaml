@@ -1,0 +1,22 @@
+timezone: Asia/Shanghai
+daily_push_time: "09:00"
+allowed_roles: []
+allowed_companies: []
+push_strategy: oldest_unanswered
+session_ttl_hours: 24
+repeat_answered: false
+similarity_threshold: 0.88
+rubric:
+  version: v1
+  total: 100
+  dimensions:
+    - name: 结构化表达
+      weight: 25
+    - name: 业务判断
+      weight: 30
+    - name: 数据与逻辑
+      weight: 25
+    - name: 沟通清晰度
+      weight: 20
+
+# Override with JSON in RUBRIC_JSON environment variable for deployment.
