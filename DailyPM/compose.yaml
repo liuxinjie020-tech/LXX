@@ -1,0 +1,14 @@
+services:
+  dailypm:
+    build: .
+    env_file: .env
+    volumes:
+      - dailypm-data:/data
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "-c", "import os,sqlite3; c=sqlite3.connect(os.getenv('DATABASE_PATH','/data/dailypm.sqlite3')); c.execute('select 1')"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+volumes:
+  dailypm-data:
